@@ -1,78 +1,41 @@
 import Link from "next/link"
-import { Logo } from "@/components/global/logo"
-import { MapPin } from "lucide-react"
+import { Logo } from "@/components/global"
+import { FOOTER_LINKS, SITE_TAGLINE } from "./content"
 
 export function HomeFooter() {
     return (
-        <footer className="bg-background border-t py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    <div className="col-span-1 md:col-span-2">
-                        <div className="mb-4">
-                            <Logo />
+        <footer className="border-border/60 border-t">
+            <div className="mx-auto max-w-7xl space-y-16 px-6 pb-6 pt-16">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-12 sm:grid-cols-4 lg:grid-cols-6">
+                    <div className="col-span-full lg:col-span-3">
+                        <Logo />
+                        <p className="text-muted-foreground mt-4 max-w-sm text-sm text-balance">{SITE_TAGLINE}</p>
+                    </div>
+
+                    {FOOTER_LINKS.map((group) => (
+                        <div key={group.name}>
+                            <span className="text-foreground text-sm font-medium">{group.name}</span>
+                            <ul className="mt-4 space-y-3">
+                                {group.links.map((link) => (
+                                    <li key={link.label}>
+                                        <Link
+                                            href={link.href}
+                                            className="hover:text-primary text-muted-foreground text-sm duration-150"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                        <p className="text-muted-foreground mb-4">
-                            Plateforme moderne de gestion des notes et résultats académiques. Centralisez, automatisez et sécurisez la
-                            gestion des résultats de votre institution.
-                        </p>
-                        <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                            <MapPin className="h-4 w-4" />
-                            <span>Yaoundé & Douala, Cameroun</span>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 className="font-semibold text-foreground mb-4">Accès rapide</h3>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li>
-                                <Link href="/login" className="hover:text-primary">
-                                    Connexion
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/dashboard" className="hover:text-primary">
-                                    Tableau de bord
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary">
-                                    À propos
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary">
-                                    Contact
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 className="font-semibold text-foreground mb-4">Support</h3>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li>
-                                <Link href="#" className="hover:text-primary">
-                                    {"Centre d'aide"}
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary">
-                                    Documentation
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary">
-                                    {"Conditions d'utilisation"}
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary">
-                                    Politique de confidentialité
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
+                    ))}
                 </div>
-                <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-                    <p>&copy; {(new Date()).getFullYear()} Grady. Tous droits réservés.</p>
+
+                <div className="border-border/60 flex flex-col gap-4 border-t pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+                    <span className="text-muted-foreground">
+                        &copy; {new Date().getFullYear()} Sukū. All rights reserved.
+                    </span>
+                    <span className="text-muted-foreground">Built for African universities.</span>
                 </div>
             </div>
         </footer>

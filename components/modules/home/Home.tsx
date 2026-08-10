@@ -1,23 +1,31 @@
 import {
-    HomeHero,
     HomeNav,
-    HomeOffers,
+    HomeHero,
     HomeStats,
-    HomeTestimonials,
-    HomeHowItWorks,
+    HomeFeatures,
+    HomeTechStack,
+    HomeRoles,
+    HomeComparison,
+    HomePricing,
+    HomeDeployment,
     HomeCta,
     HomeFooter,
 } from "@/components/modules/home"
+import { LandingJsonLd } from "./json-ld"
 
 export function Home() {
     return (
-        <div className="min-h-screen bg-background">
+        <div className="bg-background min-h-screen">
+            <LandingJsonLd />
             <HomeNav />
             <HomeHero />
             <HomeStats />
-            <HomeOffers />
-            <HomeTestimonials />
-            <HomeHowItWorks />
+            <HomeFeatures />
+            <HomeTechStack />
+            <HomeRoles />
+            <HomeComparison />
+            <HomePricing />
+            <HomeDeployment />
             <HomeCta />
             <HomeFooter />
         </div>

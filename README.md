@@ -54,6 +54,10 @@ yarn start
 ### Variables d'environnement
 Créez un fichier `.env.local` à la racine du projet avec les variables nécessaires (consultez le fichier `.env.template` pour référence).
 
+## 🤝 Contribution
+
+Les règles d'architecture, de style de code, de nommage des branches (`suku-{numéro}-{slug}`) et de commits (Conventional Commits) sont documentées dans [`AGENTS.md`](./AGENTS.md) (et [`CLAUDE.md`](./CLAUDE.md) pour Claude Code). Toute contribution — humaine ou assistée par IA — doit s'y conformer avant ouverture d'une pull request. La CI (`.github/workflows/ci.yml`) exécute `lint` et `build` sur chaque PR vers `develop`/`main`.
+
 ## 📚 Documentation
 
 

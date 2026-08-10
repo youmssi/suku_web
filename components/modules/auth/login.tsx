@@ -61,7 +61,7 @@ export function LoginForm() {
 
             if (result?.ok) {
                 toast.success("🎉 Connexion réussie!", {
-                    description: "Bienvenue sur Grady!",
+                    description: "Bienvenue sur Sukū!",
                 })
                 router.push("/dashboard")
             }
@@ -86,7 +86,7 @@ export function LoginForm() {
                 <Card className="shadow-lg">
                     <CardHeader className="space-y-1 text-center">
                         <CardTitle className="text-2xl font-bold">Connexion</CardTitle>
-                        <CardDescription>Connectez-vous à votre compte Grady</CardDescription>
+                        <CardDescription>Connectez-vous à votre compte Sukū</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
                         <Form {...form}>

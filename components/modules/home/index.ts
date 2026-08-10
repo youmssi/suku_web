@@ -1,9 +1,14 @@
 export * from "./Home"
-export { HomeNav } from './HomeNav';
-export { HomeHero } from './HomeHero';
-export { HomeStats } from './HomeStats';
-export { HomeOffers } from './HomeOffers';
-export { HomeTestimonials } from './HomeTestimonials';
-export { HomeHowItWorks } from './HomeHowItWorks';
-export { HomeCta } from './HomeCta';
-export { HomeFooter } from './HomeFooter';
+export { HomeNav } from "./HomeNav"
+export { HomeHero } from "./HomeHero"
+export { HomeStats } from "./HomeStats"
+export { HomeFeatures } from "./HomeFeatures"
+export { HomeTechStack } from "./HomeTechStack"
+export { HomeRoles } from "./HomeRoles"
+export { HomeComparison } from "./HomeComparison"
+export { HomePricing } from "./HomePricing"
+export { HomeDeployment } from "./HomeDeployment"
+export { HomeCta } from "./HomeCta"
+export { HomeFooter } from "./HomeFooter"
+export { ScreenPreview } from "./screen-preview"
+export * from "./content"

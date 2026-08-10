@@ -1,27 +1,22 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { CTA_SECTION } from "./content"
 
 export function HomeCta() {
     return (
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-primary text-primary-foreground">
-            <div className="max-w-4xl mx-auto text-center">
-                <h2 className="text-3xl font-bold mb-4">Prêt à moderniser votre gestion académique ?</h2>
-                <p className="text-primary-foreground/80 mb-8 text-lg">
-                    Rejoignez les institutions qui ont choisi Grady pour simplifier leur gestion des résultats académiques.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link href="/login">
-                        <Button size="lg" variant="secondary">
-                            Commencer gratuitement
-                            <ArrowRight className="ml-2 h-5 w-5" />
-                        </Button>
-                    </Link>
-                    <Link href="/login">
-                        <Button size="lg" variant="outline" className=" text-secondary-foreground border-primary-foreground/20 hover:bg-primary-foreground/10">
-                            Se connecter
-                        </Button>
-                    </Link>
+        <section className="border-border/60 border-t py-16 md:py-20">
+            <div className="mx-auto max-w-7xl px-6">
+                <div className="border-primary/15 bg-primary/5 rounded-2xl border p-10 text-center md:p-16">
+                    <p className="text-primary text-sm font-medium uppercase tracking-wide">{CTA_SECTION.eyebrow}</p>
+                    <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-5xl">
+                        {CTA_SECTION.title}
+                    </h2>
+                    <p className="text-muted-foreground mx-auto mt-4 max-w-2xl text-balance text-lg">
+                        {CTA_SECTION.subtitle}
+                    </p>
+                    <Button asChild size="lg" className="mt-8 rounded-full">
+                        <Link href={CTA_SECTION.cta.href}>{CTA_SECTION.cta.label}</Link>
+                    </Button>
                 </div>
             </div>
         </section>

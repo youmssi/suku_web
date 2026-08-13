@@ -32,10 +32,10 @@ export default function PrivacyPage() {
 
                 <div className="text-muted-foreground mt-8 space-y-6 text-sm leading-relaxed">
                     <p>
-                        Sukū processes academic records — grades, transcripts, and the personal data needed to produce them
-                        (names, student IDs, course enrollments) — on behalf of the universities and faculties that deploy
-                        it. Each institution remains the data controller for its own records; Sukū acts as a data
-                        processor.
+                        Sukū processes academic records (grades, transcripts, and the personal data needed to produce them,
+                        such as names, student IDs, and course enrollments) on behalf of the universities and faculties
+                        that deploy it. Each institution remains the data controller for its own records; Sukū acts as a
+                        data processor.
                     </p>
                     <section>
                         <h2 className="text-foreground text-lg font-medium">What we collect</h2>

@@ -13,6 +13,13 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://suku.mrvin100.de"
 export const DEMO_EMAIL = "contact@mrvin100.de"
 export const DEMO_MAILTO = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent("Book a Sukū demo")}`
+export const CAL_LINK = "https://cal.com/mrvin100/discovery"
+export const WHATSAPP_DISPLAY = "+224 614 179 276"
+export const WHATSAPP_LINK = "https://wa.me/224614179276"
+export const SOCIAL_LINKS = {
+    linkedin: "https://linkedin.com/company/mrvin100",
+    facebook: "https://facebook.com/mrvin100.de",
+} as const
 
 export const SITE_NAME = "Sukū"
 export const SITE_TAGLINE = "Academic Records & Grade Management"
@@ -30,8 +37,8 @@ export const HERO = {
     titleLine1: "Transcripts in seconds.",
     titleLine2: "Grades validated, signed, locked.",
     subtitle:
-        "From teacher grade entry to admin validation to student-side PDF transcript download — every step audited, every record tamper-resistant.",
-    primaryCta: { label: "Book a demo", href: DEMO_MAILTO },
+        "From teacher grade entry to admin validation to student-side PDF transcript download: every step audited, every record tamper-resistant.",
+    primaryCta: { label: "Book a demo", href: CAL_LINK },
     secondaryCta: { label: "See a transcript sample", href: "#feature-transcripts" },
     previewName: "Université de Yaoundé I",
     previewCaption: "Relevé de Notes Officiel",
@@ -89,17 +96,17 @@ export const FEATURES_FIVE_SECTION = {
             description: "Weighted average on the standard 10/20 scale, mention assigned automatically.",
             screen: "gpa" as const,
         },
-        { id: "deploy-flex", title: "Deploy where policy requires.", description: "SaaS, on-premise, or hybrid — your data-residency call.", screen: "structure" as const },
+        { id: "deploy-flex", title: "Deploy where policy requires.", description: "SaaS, on-premise, or hybrid: your data-residency call.", screen: "structure" as const },
     ],
 }
 
 export const CONTENT_SECTION = {
     heading: "Enterprise Java + S3-compatible storage. Yours to own.",
     paragraph:
-        "Sukū is built on a stack universities can self-host, audit, and pass to a successor admin team without vendor lock-in — Next.js and Spring Boot, not a black box.",
+        "Sukū is built on a stack universities can self-host, audit, and pass to a successor admin team without vendor lock-in: Next.js and Spring Boot, not a black box.",
     blurbs: [
-        { label: "Fast.", text: "Grades entered once, transcripts generated on demand — no overnight batch jobs." },
-        { label: "Portable.", text: "PostgreSQL, MinIO, and standard Java — nothing proprietary holding your data hostage." },
+        { label: "Fast.", text: "Grades entered once, transcripts generated on demand, no overnight batch jobs." },
+        { label: "Portable.", text: "PostgreSQL, MinIO, and standard Java, nothing proprietary holding your data hostage." },
     ],
 }
 
@@ -138,7 +145,7 @@ export const FEATURES_SECTION = {
             title: "GPA computed correctly. Mentions assigned the way you do them.",
             description:
                 "Average calculator does weighted average (course credit × grade) ÷ total credits, then assigns the standard Francophone honors mention.",
-            bullets: ["Built-in French nomenclature — not generic A/B/C grading", "Pass threshold at 10/20 — the African university standard"],
+            bullets: ["Built-in French nomenclature, not generic A/B/C grading", "Pass threshold at 10/20, the African university standard"],
             previewLabel: "GPA calculation",
             screen: "gpa",
         },
@@ -149,7 +156,7 @@ export const FEATURES_SECTION = {
             description:
                 "Server-side iText + PDFBox renders the official transcript: university logo, institution info, per-semester course table, calculated general GPA, mention, and result status.",
             bullets: [
-                "Multi-university branding — supports group institutions",
+                "Multi-university branding for group institutions",
                 "Batch generation: select N students × M semesters → one ZIP download",
                 "Email-send option attaches the transcript PDF directly to the student",
             ],
@@ -204,18 +211,18 @@ export const ROLES_SECTION = {
                 "Bulk grade entry table with student names + score columns",
                 "Course list filtered to what you actually teach",
                 "Evaluation type selector (Devoir, Test, Examen, Bonus, Travail de groupe)",
-                "Submit-for-validation flow — admin reviews before publication",
+                "Submit-for-validation flow: admin reviews before publication",
             ],
         },
         {
             id: "student",
             role: "Student",
             description:
-                "Download your official transcript on demand — university letterhead, calculated GPA, mention, fully signed. See your grades by course as soon as the staff validates.",
+                "Download your official transcript on demand: university letterhead, calculated GPA, mention, fully signed. See your grades by course as soon as the staff validates.",
             bullets: [
                 "Read-only grades view by semester",
                 "Calculated running semester GPA + mention badge",
-                "On-demand PDF download — no admin intervention",
+                "On-demand PDF download with no admin intervention",
                 "Email notification on every new grade",
             ],
         },
@@ -223,7 +230,7 @@ export const ROLES_SECTION = {
             id: "dean",
             role: "Dean",
             description:
-                "Cross-faculty analytics — see grade distribution per course, pass rate per semester, mention distribution per program.",
+                "Cross-faculty analytics: grade distribution per course, pass rate per semester, mention distribution per program.",
             bullets: [
                 "Mention distribution charts (% Excellent → Insuffisant per course)",
                 "Year-on-year comparison views",
@@ -305,7 +312,7 @@ export const PRICING_SECTION = {
             name: "Institution",
             tagline: "For multi-faculty rollouts",
             yearlyPrice: "€790",
-            cta: { label: "Book a call", href: DEMO_MAILTO },
+            cta: { label: "Book a call", href: CAL_LINK },
             highlighted: true,
             highlightLabel: "Popular",
             features: [
@@ -362,7 +369,7 @@ export const FAQS_SECTION = {
             id: "gpa",
             question: "How does Sukū calculate GPA and mentions?",
             answer:
-                "The average calculator computes a weighted average — course credit × grade ÷ total credits — then assigns the standard Francophone honors mention, with the pass threshold set at 10/20.",
+                "The average calculator computes a weighted average (course credit × grade ÷ total credits), then assigns the standard Francophone honors mention, with the pass threshold set at 10/20.",
         },
         {
             id: "security",
@@ -412,38 +419,46 @@ export const TESTIMONIALS_SECTION = {
 export const CTA_SECTION = {
     eyebrow: "Ready?",
     title: "End the paper-transcript era for your university.",
-    cta: { label: "Book a demo", href: DEMO_MAILTO },
+    cta: { label: "Book a demo", href: CAL_LINK },
 }
 
 export const FOOTER_LINKS = [
     {
         name: "Product",
         links: [
-            { href: "#features", label: "Features" },
-            { href: "#pricing", label: "Pricing" },
-            { href: "#faq", label: "FAQ" },
+            { href: "#features", label: "Features", external: false },
+            { href: "#pricing", label: "Pricing", external: false },
+            { href: "#faq", label: "FAQ", external: false },
         ],
     },
     {
         name: "Company",
         links: [
-            { href: `mailto:${DEMO_EMAIL}`, label: "Contact" },
-            { href: "/login", label: "Sign in" },
+            { href: `mailto:${DEMO_EMAIL}`, label: "Contact", external: false },
+            { href: "/login", label: "Sign in", external: false },
+        ],
+    },
+    {
+        name: "Connect",
+        links: [
+            { href: WHATSAPP_LINK, label: "WhatsApp", external: true },
+            { href: SOCIAL_LINKS.linkedin, label: "LinkedIn", external: true },
+            { href: SOCIAL_LINKS.facebook, label: "Facebook", external: true },
         ],
     },
     {
         name: "Legal",
         links: [
-            { href: "/privacy", label: "Privacy Policy" },
-            { href: "/terms", label: "Terms of Service" },
+            { href: "/privacy", label: "Privacy Policy", external: false },
+            { href: "/terms", label: "Terms of Service", external: false },
         ],
     },
 ] as const
 
 export const META = {
-    title: "Sukū — Academic Records & Grade Management for African Universities",
+    title: "Sukū: Academic Records & Grade Management for African Universities",
     description:
-        "Sukū turns end-of-session grading into signed, tamper-resistant transcripts. Teacher grade entry, admin validation, and on-demand student PDF downloads — with a built-in French honors system and batch Excel/ZIP export.",
+        "Sukū turns end-of-session grading into signed, tamper-resistant transcripts, with teacher grade entry, admin validation, and on-demand student PDF downloads.",
     keywords: [
         "academic records management",
         "grade management system",

@@ -101,10 +101,11 @@
 
 /*
  * Scoped theme for the public landing page (components/modules/home), matching the
- * dusk-landing-8 reference template pixel-for-pixel — Inter font, its exact oklch
- * tokens, and its larger corner radius. Scoped to `.theme-landing` (applied once on
- * the landing page's root wrapper) so the dashboard's shared tokens/typography above
- * are never touched — see AGENTS.md on keeping dashboard primitives untouched.
+ * dusk-landing-8 reference template's layout tokens — Inter font and its larger
+ * corner radius — but with Sukū's own terracotta accent in place of the template's
+ * red. Scoped to `.theme-landing` (applied once on the landing page's root wrapper)
+ * so the dashboard's shared tokens/typography above are never touched — see
+ * AGENTS.md on keeping dashboard primitives untouched.
  */
 .theme-landing {
   --background: oklch(1 0 0);
@@ -113,8 +114,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.505 0.213 27.518);
-  --primary-foreground: oklch(0.971 0.013 17.38);
+  --primary: oklch(0.5547 0.1403 39.0598);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.97 0 0);
@@ -137,8 +138,8 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.444 0.177 26.899);
-  --primary-foreground: oklch(0.971 0.013 17.38);
+  --primary: oklch(0.7002 0.1329 48.6331);
+  --primary-foreground: oklch(0.1994 0.0332 48.3522);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);

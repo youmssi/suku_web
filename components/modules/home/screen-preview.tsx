@@ -116,7 +116,7 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
                     </div>
                     <div className="flex items-center justify-between text-[10px]">
                         <span className="text-muted-foreground">Moyenne Générale</span>
-                        <span className="text-foreground font-semibold">14.85 — Bien</span>
+                        <span className="text-foreground font-semibold">14.85 · Bien</span>
                     </div>
                 </div>
             )

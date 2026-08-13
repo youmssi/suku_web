@@ -1,4 +1,4 @@
-import { FAQS_SECTION, META, PRICING_SECTION, SITE_NAME, SITE_URL } from "./content"
+import { DEMO_EMAIL, FAQS_SECTION, META, PRICING_SECTION, SITE_NAME, SITE_URL, SOCIAL_LINKS, WHATSAPP_DISPLAY } from "./content"
 
 /**
  * Structured data for the landing page: Organization, SoftwareApplication (with the
@@ -12,6 +12,13 @@ export function LandingJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         logo: `${SITE_URL}/icon`,
+        sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.facebook],
+        contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            email: DEMO_EMAIL,
+            telephone: WHATSAPP_DISPLAY,
+        },
     }
 
     const numericPrices = PRICING_SECTION.tiers

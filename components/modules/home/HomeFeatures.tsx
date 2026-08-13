@@ -94,7 +94,7 @@ function FeatureBlock({ item, setRef }: { item: FeatureDetail; setRef: (element:
             <div className="flex flex-col justify-between pb-4 md:col-span-2">
                 <div className="md:pr-6 lg:pr-0">
                     <h3 className="text-muted-foreground mb-6 text-sm font-medium">
-                        {item.number} — {item.previewLabel}
+                        {item.number}. {item.previewLabel}
                     </h3>
                     <p className="text-muted-foreground text-balance text-lg font-medium">
                         <span className="text-foreground">{item.title}.</span> {item.description}

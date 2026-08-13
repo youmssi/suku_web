@@ -65,22 +65,22 @@ function buildMeshGradients(colors: string[]): string[] {
 /**
  * Pointer-tracked glow border, no WebGL — a cursor-proximity radial glow rendered with
  * layered CSS masks/box-shadows. Only re-renders on pointer move while hovered, so the
- * idle cost is zero. Ported from React Bits' BorderGlow and re-themed to Suku's brand
- * red instead of the library's default purple/pink/blue mesh, so the accent reads as
- * part of the same palette as the rest of the page rather than a foreign hue.
+ * idle cost is zero. Ported from React Bits' BorderGlow and re-themed to Sukū's
+ * terracotta accent instead of the library's default purple/pink/blue mesh, so it
+ * reads as part of the same palette as the rest of the page rather than a foreign hue.
  */
 export function BorderGlow({
     children,
     className = "",
     edgeSensitivity = 30,
-    glowColor = "358 100% 38%",
+    glowColor = "15 60% 44%",
     backgroundColor = "var(--card)",
     borderRadius = 16,
     glowRadius = 32,
     glowIntensity = 0.8,
     coneSpread = 25,
     animated = false,
-    colors = ["#c10007", "#ff6b61", "#7a0000"],
+    colors = ["#b5502d", "#e0834f", "#6b3015"],
     fillOpacity = 0.5,
 }: BorderGlowProps) {
     const cardRef = useRef<HTMLDivElement>(null)

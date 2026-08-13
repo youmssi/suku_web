@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
                 >
                     <defs>
                         <pattern id="og-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-                            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#4a3a2c" strokeWidth="0.5" />
+                            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#b5502d" strokeWidth="0.5" />
                         </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#og-grid)" />
@@ -44,14 +44,20 @@ export default function OpenGraphImage() {
                         width: "72px",
                         height: "72px",
                         borderRadius: "16px",
-                        background: "#4a3a2c",
-                        color: "white",
-                        fontSize: "36px",
-                        fontWeight: 700,
+                        background: "#b5502d",
                         marginBottom: "28px",
                     }}
                 >
-                    S
+                    <svg width="44" height="44" viewBox="0 0 120 120" fill="none">
+                        <path
+                            d="M27,57 C33,66 42,77 49,74 C58,71 65,53 73,37 C79,25 84,17 91,11"
+                            stroke="#ffffff"
+                            strokeWidth="13"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                        <rect x="83" y="6" width="19" height="7" rx="3.5" fill="#ffffff" transform="rotate(-32 92.5 9.5)" />
+                    </svg>
                 </div>
 
                 {/* Headline */}
@@ -71,7 +77,7 @@ export default function OpenGraphImage() {
                 >
                     <div style={{ display: "flex" }}>Transcripts in seconds.</div>
                     <div style={{ display: "flex" }}>
-                        Grades <span style={{ color: "#4a3a2c", marginLeft: "0.3em" }}>validated, signed, locked.</span>
+                        Grades <span style={{ color: "#b5502d", marginLeft: "0.3em" }}>validated, signed, locked.</span>
                     </div>
                 </div>
 
@@ -100,9 +106,9 @@ export default function OpenGraphImage() {
                                 gap: "6px",
                                 padding: "8px 16px",
                                 borderRadius: "9999px",
-                                border: "1px solid rgba(74,58,44,0.2)",
+                                border: "1px solid rgba(181,80,45,0.25)",
                                 fontSize: "15px",
-                                color: "#4a3a2c",
+                                color: "#b5502d",
                             }}
                         >
                             <svg
@@ -110,7 +116,7 @@ export default function OpenGraphImage() {
                                 height="14"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                stroke="#4a3a2c"
+                                stroke="#b5502d"
                                 strokeWidth="2.5"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"

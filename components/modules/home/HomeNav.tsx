@@ -99,23 +99,26 @@ export function HomeNav() {
                                     ))}
                                 </ul>
                             </div>
-                            <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                                <ModeToggle />
-                                <Button
-                                    asChild
-                                    variant="outline"
-                                    size="sm"
-                                    className="shadow-black/10 ring-foreground/10 w-full rounded-full shadow-sm ring-1 sm:w-auto"
-                                >
-                                    <Link href="/login">
-                                        <span>Login</span>
-                                    </Link>
-                                </Button>
-                                <Button asChild size="sm" className="shadow-black/10 w-full rounded-full shadow-sm sm:w-auto">
-                                    <Link href={HERO.primaryCta.href}>
-                                        <span>{HERO.primaryCta.label}</span>
-                                    </Link>
-                                </Button>
+                            <div className="flex w-full flex-col items-center gap-3 sm:w-fit sm:flex-row sm:gap-1 sm:space-y-0 md:w-fit">
+                                <ModeToggle variant="ghost" className="rounded-full" />
+                                <div className="bg-border mx-1 hidden h-5 w-px sm:block" />
+                                <div className="flex w-full flex-col items-center gap-3 sm:w-fit sm:flex-row sm:gap-3">
+                                    <Button
+                                        asChild
+                                        variant="outline"
+                                        size="sm"
+                                        className="shadow-black/10 ring-foreground/10 w-full rounded-full shadow-sm ring-1 sm:w-auto"
+                                    >
+                                        <Link href="/login">
+                                            <span>Login</span>
+                                        </Link>
+                                    </Button>
+                                    <Button asChild size="sm" className="shadow-black/10 w-full rounded-full shadow-sm sm:w-auto">
+                                        <Link href={HERO.primaryCta.href}>
+                                            <span>{HERO.primaryCta.label}</span>
+                                        </Link>
+                                    </Button>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -4,7 +4,7 @@ import { ROLES_SECTION } from "./content"
 
 export function HomeRoles() {
     return (
-        <section id="roles" className="scroll-mt-24 py-16 md:py-20">
+        <section id="roles" className="bg-primary/[0.025] scroll-mt-24 py-16 md:py-20">
             <div className="mx-auto max-w-7xl px-6">
                 <h2 className="text-muted-foreground max-w-3xl text-balance text-4xl font-medium tracking-tight">
                     <span className="text-foreground">{ROLES_SECTION.title}</span>

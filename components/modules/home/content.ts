@@ -410,6 +410,7 @@ export const TESTIMONIALS_SECTION = {
 }
 
 export const CTA_SECTION = {
+    eyebrow: "Ready?",
     title: "End the paper-transcript era for your university.",
     cta: { label: "Book a demo", href: DEMO_MAILTO },
 }

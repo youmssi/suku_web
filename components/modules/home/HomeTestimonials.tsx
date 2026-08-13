@@ -1,4 +1,5 @@
 import { GraduationCap } from "lucide-react"
+import { BorderGlow } from "./border-glow"
 import { TESTIMONIALS_SECTION } from "./content"
 
 export function HomeTestimonials() {
@@ -12,7 +13,7 @@ export function HomeTestimonials() {
                 </div>
 
                 <div className="grid gap-3 lg:grid-cols-5">
-                    <div className="after:border-foreground/10 bg-muted/60 relative overflow-hidden rounded-xl p-8 after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:border lg:col-span-3 lg:row-span-2">
+                    <BorderGlow backgroundColor="var(--muted)" borderRadius={12} className="p-8 lg:col-span-3 lg:row-span-2">
                         <div className="min-h-100 relative flex flex-col justify-between">
                             <p className="text-foreground max-w-lg text-balance text-3xl">{registrar.quote}</p>
 
@@ -24,7 +25,7 @@ export function HomeTestimonials() {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </BorderGlow>
 
                     <div className="inset-ring-foreground/10 bg-primary min-h-100 relative grid gap-8 overflow-hidden rounded-xl p-8 inset-ring lg:col-span-2 lg:row-span-2 lg:grid-rows-subgrid">
                         <p className="text-primary-foreground max-w-lg text-balance text-3xl">{teacher.quote}</p>

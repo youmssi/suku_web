@@ -24,7 +24,7 @@ export function HomeFeaturesFour() {
                         </Card>
                     </div>
 
-                    <Card className="bg-muted/40 relative h-full min-h-96 overflow-hidden p-0">
+                    <Card className="bg-primary/[0.04] relative h-full min-h-96 overflow-hidden p-0">
                         <div className="relative z-10 max-w-sm p-8">
                             <p className="text-balance text-lg">
                                 <span className="font-medium">{narrow.title} </span>

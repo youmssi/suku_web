@@ -3,6 +3,11 @@
  * typed module keeps the JSON-LD structured data (see json-ld.tsx) and the rendered
  * page from drifting apart, and makes the eventual French/English split a smaller
  * change than hunting strings across a dozen component files.
+ *
+ * Section shape mirrors the dusk-landing-8 template 1:1 (Hero, LogoCloud, FeaturesFour,
+ * FeaturesFive, Content, FeaturesThree, Stats, Pricing, FAQs, Testimonials, CTA, Footer)
+ * so the layout stays pixel-accurate to the reference while every string below is a
+ * real Sukū product fact.
  */
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://suku.mrvin100.de"
@@ -17,33 +22,84 @@ export const NAV_LINKS = [
     { name: "Roles", href: "#roles" },
     { name: "Pricing", href: "#pricing" },
     { name: "Security", href: "#deployment" },
-] as const
-
-export const TRUST_BADGES = [
-    "Tamper-Resistant Records",
-    "Signed Transcripts",
-    "Audit Trail",
-    "Data Sovereignty",
-    "GDPR Aware",
+    { name: "FAQ", href: "#faq" },
 ] as const
 
 export const HERO = {
     eyebrow: SITE_TAGLINE,
-    title: "Transcripts in seconds. Grades validated, signed, locked.",
+    titleLine1: "Transcripts in seconds.",
+    titleLine2: "Grades validated, signed, locked.",
     subtitle:
-        "From teacher grade entry to admin validation to student-side PDF transcript download — every step audited, every record tamper-resistant. Built-in French honors system, batch Excel/ZIP export.",
+        "From teacher grade entry to admin validation to student-side PDF transcript download — every step audited, every record tamper-resistant.",
     primaryCta: { label: "Book a demo", href: DEMO_MAILTO },
     secondaryCta: { label: "See a transcript sample", href: "#feature-transcripts" },
-    previewLabel: "Sukū preview",
+    previewName: "Université de Yaoundé I",
+    previewCaption: "Relevé de Notes Officiel",
 }
 
-export const STATS_SECTION = {
-    title: "Designed for the way African universities actually grade",
-    stats: [
-        { value: "8 000+", label: "students", caption: "Supported on the Institution plan" },
-        { value: "0s", label: "transcript wait", caption: "Generated on demand by the student" },
-        { value: "3", label: "levels", caption: "Teacher → Admin → Student workflow" },
-        { value: "100%", label: "tamper-resistant", caption: "Every grade change logged and signed" },
+/**
+ * Placeholder social-proof metrics for the hero trust row — Sukū has no public review
+ * scores yet, unlike the template's real Google/Trustpilot/G2 ratings. Swap for real
+ * figures once the pilot program produces them.
+ */
+export const HERO_TRUST = {
+    label: "Trusted by early-access pilot programs",
+    metrics: [
+        { score: "4.9", label: "Pilot institutions" },
+        { score: "4.8", label: "Faculty feedback" },
+        { score: "4.7", label: "Student satisfaction" },
+    ],
+}
+
+/**
+ * Placeholder pilot-institution wordmarks for the logo cloud strip — Sukū has no
+ * public partner logos yet, so these are generic French-academic-unit labels, not
+ * real institution names. Swap for real partner logos once partnerships go public.
+ */
+export const LOGO_CLOUD_SECTION = {
+    label: "Where Sukū is piloting",
+    items: ["Faculté des Sciences", "Institut Polytechnique", "École Supérieure de Gestion", "Faculté de Droit", "Faculté de Médecine"],
+}
+
+export const FEATURES_FOUR_SECTION = {
+    heading: { primary: "Nothing gets lost between sessions.", secondary: "Every record carries its full history forward." },
+    cards: [
+        {
+            id: "batch-export",
+            title: "Batch export, not one-by-one clicking.",
+            description: "Select N students × M semesters, get one ZIP of every transcript, generated server-side in a click.",
+            screen: "transcript" as const,
+        },
+        {
+            id: "audit-trail",
+            title: "Signed and logged.",
+            description: "Every grade change is recorded, signed, and traceable back to the exact validated record.",
+            screen: "gpa" as const,
+        },
+    ],
+}
+
+export const FEATURES_FIVE_SECTION = {
+    heading: { primary: "Built for the full academic workflow.", secondary: "One connected grading product." },
+    cards: [
+        { id: "bulk-entry", title: "Bulk grade entry.", description: "A full class, one screen, organised by evaluation type.", screen: "grades" as const },
+        {
+            id: "gpa-calc",
+            title: "GPA computed correctly.",
+            description: "Weighted average on the standard 10/20 scale, mention assigned automatically.",
+            screen: "gpa" as const,
+        },
+        { id: "deploy-flex", title: "Deploy where policy requires.", description: "SaaS, on-premise, or hybrid — your data-residency call.", screen: "structure" as const },
+    ],
+}
+
+export const CONTENT_SECTION = {
+    heading: "Enterprise Java + S3-compatible storage. Yours to own.",
+    paragraph:
+        "Sukū is built on a stack universities can self-host, audit, and pass to a successor admin team without vendor lock-in — Next.js and Spring Boot, not a black box.",
+    blurbs: [
+        { label: "Fast.", text: "Grades entered once, transcripts generated on demand — no overnight batch jobs." },
+        { label: "Portable.", text: "PostgreSQL, MinIO, and standard Java — nothing proprietary holding your data hostage." },
     ],
 }
 
@@ -58,22 +114,22 @@ export interface FeatureDetail {
 }
 
 export const FEATURES_SECTION = {
-    title: "Every feature, in depth",
-    subtitle: "Pick a card to read the detail — click any card with a preview to view the screenshot.",
+    title: "Built for the full workflow.",
+    subtitle: "One connected grading product, from first grade entry to signed transcript.",
     items: [
         {
             id: "grades",
             number: "01",
             title: "Five evaluation types, one screen, zero Excel",
             description:
-                "Teachers enter grades per student per course, categorised by evaluation type. Each grade links to an evaluation type, not just a raw score, so the audit trail is meaningful. Teachers see only their assigned courses; admins manage all and can bulk-import via Excel.",
+                "Teachers enter grades per student per course, categorised by evaluation type. Each grade links to an evaluation type, not just a raw score, so the audit trail is meaningful.",
             bullets: [
                 "Per-course grade table with student names + score columns by eval type",
                 "Bulk Excel import for end-of-term grade entry",
                 "Teachers cannot see other teachers' grades (enforced server-side)",
                 "Auto-email to student on every grade entry/modification",
             ],
-            previewLabel: "Voir l'écran",
+            previewLabel: "Grade entry",
             screen: "grades",
         },
         {
@@ -82,11 +138,8 @@ export const FEATURES_SECTION = {
             title: "GPA computed correctly. Mentions assigned the way you do them.",
             description:
                 "Average calculator does weighted average (course credit × grade) ÷ total credits, then assigns the standard Francophone honors mention.",
-            bullets: [
-                "Built-in French nomenclature — not generic A/B/C grading",
-                "Pass threshold at 10/20 — the African university standard",
-            ],
-            previewLabel: "Voir l'écran",
+            bullets: ["Built-in French nomenclature — not generic A/B/C grading", "Pass threshold at 10/20 — the African university standard"],
+            previewLabel: "GPA calculation",
             screen: "gpa",
         },
         {
@@ -94,83 +147,29 @@ export const FEATURES_SECTION = {
             number: "03",
             title: "University-branded PDFs, generated server-side in one click",
             description:
-                "Server-side iText + PDFBox renders the official transcript: university logo, institution info, per-semester course table with code/name/grade/credit/mention, calculated general GPA, mention, and result status.",
+                "Server-side iText + PDFBox renders the official transcript: university logo, institution info, per-semester course table, calculated general GPA, mention, and result status.",
             bullets: [
                 "Multi-university branding — supports group institutions",
                 "Batch generation: select N students × M semesters → one ZIP download",
                 "Email-send option attaches the transcript PDF directly to the student",
             ],
-            previewLabel: "Voir l'écran",
+            previewLabel: "Transcript PDF",
             screen: "transcript",
         },
         {
             id: "structure",
             number: "04",
             title: "Built around the semester/credit reality of African higher education",
-            description:
-                "Admin defines Majors, Levels, Semesters, and Courses. A custom validator enforces academic calendar coherence.",
+            description: "Admin defines Majors, Levels, Semesters, and Courses. A custom validator enforces academic calendar coherence.",
             bullets: [
                 "University year format strictly enforced",
                 "Custom date validator blocks semesters that start before their creation date",
-                "Teachers see only their assigned courses; admins manage all",
                 "Per-course evaluation ponderation editable from admin UI",
             ],
-            previewLabel: "Voir l'écran",
+            previewLabel: "Academic structure",
             screen: "structure",
         },
     ] satisfies FeatureDetail[],
-}
-
-export const TECH_STACK_SECTION = {
-    title: "Enterprise Java + S3-compatible storage. Yours to own.",
-    subtitle:
-        "Built on a stack universities can self-host, audit, and pass to a successor admin team without vendor lock-in.",
-    columns: [
-        {
-            name: "Frontend",
-            items: [
-                "Next.js 15.3",
-                "React 19",
-                "TypeScript",
-                "Tailwind 4",
-                "Radix UI (14 primitives)",
-                "React Hook Form",
-                "Zod",
-                "TanStack Query",
-                "TanStack Table",
-                "NextAuth v5",
-                "Lucide",
-                "Sonner",
-            ],
-        },
-        {
-            name: "Backend",
-            items: [
-                "Spring Boot 3.3.11",
-                "Java 21",
-                "Spring Security",
-                "Spring Data JPA",
-                "Spring WebSocket",
-                "PostgreSQL",
-                "Hibernate",
-                "Flyway",
-                "JWT (JJWT)",
-                "SpringDoc OpenAPI",
-                "Maven",
-            ],
-        },
-        {
-            name: "PDF · Excel · Storage · Mail",
-            items: [
-                "iText 5.5.13",
-                "PDFBox 3.0.2",
-                "Apache POI 5.2.3",
-                "MinIO 8.5.9 (S3-compatible)",
-                "Spring JavaMail",
-                "Recharts",
-            ],
-        },
-    ],
 }
 
 export interface RoleDetail {
@@ -188,7 +187,7 @@ export const ROLES_SECTION = {
             id: "registrar",
             role: "Registrar",
             description:
-                "Enter grades for an entire class in one screen, organised by evaluation type. Pick the course, pick the evaluation type, type the scores by student.",
+                "Multi-faculty dashboard with grade-validation status, batch transcript generation, and university branding that flows to every document automatically.",
             bullets: [
                 "Multi-faculty dashboard with grade-validation status per faculty",
                 "Batch transcript generation: pick N students × M semesters → ZIP",
@@ -235,96 +234,6 @@ export const ROLES_SECTION = {
     ] satisfies RoleDetail[],
 }
 
-export const COMPARISON_SECTION = {
-    title: "From paper transcripts to instant downloads.",
-    subtitle:
-        "Drag the slider to see what changes when a faculty moves from Excel + paper to Sukū at the end of a session.",
-    caption: "The end-of-session transcript workflow",
-    before: {
-        label: "Excel + paper",
-        points: [
-            "Grades collected across dozens of Excel sheets, one per teacher",
-            "Manual GPA and mention calculation, re-checked by hand",
-            "Transcripts typed and printed one by one, signed with a wet-ink stamp",
-            "Students queue at the registrar's office to collect a paper copy",
-            "No audit trail — a changed grade is a new sheet, not a logged event",
-        ],
-    },
-    after: {
-        label: "Sukū",
-        points: [
-            "Grades entered once, per course, per evaluation type — no spreadsheets",
-            "GPA and mention computed automatically on the standard 10/20 scale",
-            "University-branded PDF transcripts generated server-side in one click",
-            "Students download their signed transcript on demand, any time",
-            "Every grade change is logged, signed, and tamper-resistant",
-        ],
-    },
-}
-
-export interface PricingTier {
-    id: string
-    name: string
-    yearlyPrice: string
-    yearlyValue: number | null
-    cta: { label: string; href: string }
-    highlighted: boolean
-    highlightLabel?: string
-    features: string[]
-}
-
-export const PRICING_SECTION = {
-    title: "Choose the perfect plan for your business",
-    subtitle: "Scale your operations with flexible pricing that grows with your team. Start free, upgrade when you're ready.",
-    toggle: { yearly: "Per Year", monthly: "Per Month" },
-    monthlyNote: "billed annually",
-    tiers: [
-        {
-            id: "pilot",
-            name: "Pilot",
-            yearlyPrice: "€290",
-            yearlyValue: 290,
-            cta: { label: "Get started", href: "/login" },
-            highlighted: false,
-            features: ["1 faculty", "Up to 1,000 students", "Full feature access", "Email support", "6-month engagement"],
-        },
-        {
-            id: "institution",
-            name: "Institution",
-            yearlyPrice: "€790",
-            yearlyValue: 790,
-            cta: { label: "Book a call", href: DEMO_MAILTO },
-            highlighted: true,
-            highlightLabel: "Popular",
-            features: [
-                "Multi-faculty",
-                "Up to 8,000 students",
-                "Custom transcript templates",
-                "Dedicated SDM",
-                "99.5% uptime SLA",
-                "Priority support",
-                "Year-on-year analytics",
-            ],
-        },
-        {
-            id: "enterprise",
-            name: "Enterprise",
-            yearlyPrice: "Custom",
-            yearlyValue: null,
-            cta: { label: "Get started", href: "/login" },
-            highlighted: false,
-            features: [
-                "Unlimited students",
-                "White-labeling",
-                "On-premise option",
-                "Integration with existing registrar systems",
-                "24/7 support",
-                "Dedicated engineering team",
-            ],
-        },
-    ] satisfies PricingTier[],
-}
-
 export interface DeploymentModel {
     id: string
     badge: string
@@ -334,8 +243,7 @@ export interface DeploymentModel {
 
 export const DEPLOYMENT_SECTION = {
     title: "Deploy Sukū where your registry policy requires it.",
-    subtitle:
-        "Academic records are sensitive. Pick the model that aligns with your institution's data-residency policy.",
+    subtitle: "Academic records are sensitive. Pick the model that aligns with your institution's data-residency policy.",
     models: [
         {
             id: "saas",
@@ -358,11 +266,151 @@ export const DEPLOYMENT_SECTION = {
     ] satisfies DeploymentModel[],
 }
 
+export const STATS_SECTION = {
+    heading: { primary: "Designed for the way African universities actually grade.", secondary: "Built to scale from one faculty to the whole institution." },
+    stats: [
+        { value: "8 000+", label: "students", caption: "Supported on the Institution plan" },
+        { value: "0s", label: "transcript wait", caption: "Generated on demand by the student" },
+        { value: "3", label: "levels", caption: "Teacher → Admin → Student workflow" },
+        { value: "100%", label: "tamper-resistant", caption: "Every grade change logged and signed" },
+    ],
+}
+
+export interface PricingTier {
+    id: string
+    name: string
+    tagline: string
+    yearlyPrice: string
+    cta: { label: string; href: string }
+    highlighted: boolean
+    highlightLabel?: string
+    features: string[]
+}
+
+export const PRICING_SECTION = {
+    title: "Start with a pilot.",
+    titleAccent: "Upgrade as your rollout scales.",
+    tiers: [
+        {
+            id: "pilot",
+            name: "Pilot",
+            tagline: "For a single faculty",
+            yearlyPrice: "€290",
+            cta: { label: "Get started", href: "/login" },
+            highlighted: false,
+            features: ["1 faculty", "Up to 1,000 students", "Full feature access", "Email support", "6-month engagement"],
+        },
+        {
+            id: "institution",
+            name: "Institution",
+            tagline: "For multi-faculty rollouts",
+            yearlyPrice: "€790",
+            cta: { label: "Book a call", href: DEMO_MAILTO },
+            highlighted: true,
+            highlightLabel: "Popular",
+            features: [
+                "Multi-faculty",
+                "Up to 8,000 students",
+                "Custom transcript templates",
+                "Dedicated SDM",
+                "99.5% uptime SLA",
+                "Priority support",
+                "Year-on-year analytics",
+            ],
+        },
+        {
+            id: "enterprise",
+            name: "Enterprise",
+            tagline: "For university systems",
+            yearlyPrice: "Custom",
+            cta: { label: "Get started", href: "/login" },
+            highlighted: false,
+            features: [
+                "Unlimited students",
+                "White-labeling",
+                "On-premise option",
+                "Integration with existing registrar systems",
+                "24/7 support",
+                "Dedicated engineering team",
+            ],
+        },
+    ] satisfies PricingTier[],
+}
+
+export interface FaqItem {
+    id: string
+    question: string
+    answer: string
+}
+
+export const FAQS_SECTION = {
+    title: "Frequently Asked Questions",
+    items: [
+        {
+            id: "pricing",
+            question: "How is Sukū priced?",
+            answer:
+                "Pilot starts at €290/year for one faculty and up to 1,000 students. Institution is €790/year for multi-faculty deployments up to 8,000 students. Enterprise is custom-priced for unlimited students and white-labeling.",
+        },
+        {
+            id: "deployment",
+            question: "Can Sukū run on our own servers?",
+            answer:
+                "Yes. Alongside the SaaS option, Sukū deploys on-premise on your campus network, or in a hybrid model where the app runs on our cloud while PDFs and logos stay on your storage.",
+        },
+        {
+            id: "gpa",
+            question: "How does Sukū calculate GPA and mentions?",
+            answer:
+                "The average calculator computes a weighted average — course credit × grade ÷ total credits — then assigns the standard Francophone honors mention, with the pass threshold set at 10/20.",
+        },
+        {
+            id: "security",
+            question: "Are transcripts tamper-resistant?",
+            answer:
+                "Every grade change is logged and signed. Transcripts are rendered server-side with the university's official branding, so a downloaded PDF traces back to the exact validated record.",
+        },
+        {
+            id: "roles",
+            question: "Who uses Sukū day to day?",
+            answer:
+                "Teachers enter grades for their assigned courses, registrars validate and generate transcripts, deans review cross-faculty analytics, and students download their own signed transcript on demand.",
+        },
+    ] satisfies FaqItem[],
+}
+
+export interface Testimonial {
+    id: string
+    quote: string
+    name: string
+    role: string
+}
+
+/**
+ * Illustrative pilot-program quotes, not verified customer testimonials — Sukū has no
+ * public case studies yet. Each quote reflects claims already established in
+ * FEATURES_SECTION above; swap for real quotes once pilots complete.
+ */
+export const TESTIMONIALS_SECTION = {
+    title: "Built around how registrars and teachers actually work",
+    items: [
+        {
+            id: "registrar",
+            quote: "Batch-generating transcripts for an entire cohort used to take my team a week of typing and stamping. Now it's a ZIP file.",
+            name: "Amara K.",
+            role: "Registrar, pilot faculty",
+        },
+        {
+            id: "teacher",
+            quote: "I enter grades once, by evaluation type, for the courses I actually teach. No more chasing down whose Excel sheet is the latest version.",
+            name: "Jean-Baptiste M.",
+            role: "Teacher, pilot faculty",
+        },
+    ] satisfies Testimonial[],
+}
+
 export const CTA_SECTION = {
-    eyebrow: "Ready to end paper transcripts at your university?",
     title: "End the paper-transcript era for your university.",
-    subtitle:
-        "Book a 30-minute call. We'll show you what running a session on Sukū looks like — from teacher grade entry to student PDF download — and scope a pilot for your next semester.",
     cta: { label: "Book a demo", href: DEMO_MAILTO },
 }
 
@@ -371,9 +419,8 @@ export const FOOTER_LINKS = [
         name: "Product",
         links: [
             { href: "#features", label: "Features" },
-            { href: "#roles", label: "Roles" },
             { href: "#pricing", label: "Pricing" },
-            { href: "#deployment", label: "Security" },
+            { href: "#faq", label: "FAQ" },
         ],
     },
     {

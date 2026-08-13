@@ -6,10 +6,10 @@ export function HomeRoles() {
     return (
         <section id="roles" className="scroll-mt-24 py-16 md:py-20">
             <div className="mx-auto max-w-7xl px-6">
-                <h2 className="text-muted-foreground max-w-3xl text-balance text-3xl font-medium tracking-tight md:text-4xl">
+                <h2 className="text-muted-foreground max-w-3xl text-balance text-4xl font-medium tracking-tight">
                     <span className="text-foreground">{ROLES_SECTION.title}</span>
                 </h2>
-                <p className="text-muted-foreground mt-3 max-w-2xl text-balance">{ROLES_SECTION.subtitle}</p>
+                <p className="text-muted-foreground mt-3 max-w-2xl text-balance text-lg">{ROLES_SECTION.subtitle}</p>
 
                 <div className="mt-12 grid gap-6 md:grid-cols-2">
                     {ROLES_SECTION.roles.map((role) => (

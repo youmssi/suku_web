@@ -31,16 +31,16 @@ export function HomeNav() {
         <header>
             <nav
                 data-state={menuOpen ? "active" : undefined}
-                className="bg-background/95 border-border/60 fixed top-0 z-50 w-full border-b backdrop-blur-sm max-lg:data-[state=active]:bottom-0"
+                className="bg-background fixed top-0 z-20 w-full max-lg:data-[state=active]:bottom-0"
             >
                 <div className="mx-auto max-w-7xl px-6">
-                    <div className="relative flex flex-wrap items-center justify-between gap-6 py-4 lg:gap-0">
+                    <div className="relative flex flex-wrap items-center justify-between gap-6 py-5 lg:gap-0">
                         <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
                             <Logo />
 
                             <button
                                 onClick={() => setMenuOpen((open) => !open)}
-                                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                                aria-label={menuOpen ? "Close Menu" : "Open Menu"}
                                 className="relative z-20 block cursor-pointer after:absolute after:-inset-4 lg:hidden"
                             >
                                 <div
@@ -54,11 +54,12 @@ export function HomeNav() {
                                     <span className="bg-foreground h-0.5 w-full rounded-full" />
                                     <span className="bg-foreground h-0.5 w-full rounded-full" />
                                 </div>
+
                                 <X
                                     className={
                                         menuOpen
-                                            ? "absolute inset-0 m-auto size-5 rotate-0 scale-100 opacity-100 duration-200"
-                                            : "absolute inset-0 m-auto size-5 -rotate-180 scale-0 opacity-0 duration-200"
+                                            ? "absolute inset-0 m-auto size-6 translate-x-[-3px] rotate-0 scale-100 opacity-100 duration-200"
+                                            : "absolute inset-0 m-auto size-6 translate-x-[-3px] -rotate-180 scale-0 opacity-0 duration-200"
                                     }
                                 />
                             </button>
@@ -67,11 +68,8 @@ export function HomeNav() {
                                 <ul className="flex gap-8 text-sm">
                                     {NAV_LINKS.map((item) => (
                                         <li key={item.name}>
-                                            <Link
-                                                href={item.href}
-                                                className="text-muted-foreground hover:text-foreground block duration-150"
-                                            >
-                                                {item.name}
+                                            <Link href={item.href} className="text-muted-foreground hover:text-accent-foreground block duration-150">
+                                                <span>{item.name}</span>
                                             </Link>
                                         </li>
                                     ))}
@@ -82,8 +80,8 @@ export function HomeNav() {
                         <div
                             className={
                                 menuOpen
-                                    ? "mb-6 flex w-full flex-wrap items-center justify-end gap-6 max-lg:space-y-8 lg:m-0 lg:flex lg:w-fit"
-                                    : "mb-6 hidden w-full flex-wrap items-center justify-end gap-6 max-lg:space-y-8 lg:m-0 lg:flex lg:w-fit"
+                                    ? "mb-6 flex w-full flex-wrap items-center justify-end max-lg:space-y-8 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6"
+                                    : "mb-6 hidden w-full flex-wrap items-center justify-end max-lg:space-y-8 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6"
                             }
                         >
                             <div className="lg:hidden">
@@ -95,19 +93,28 @@ export function HomeNav() {
                                                 onClick={() => setMenuOpen(false)}
                                                 className="text-foreground block py-3 text-2xl font-medium"
                                             >
-                                                {item.name}
+                                                <span>{item.name}</span>
                                             </Link>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
-                            <div className="flex w-full flex-col items-center gap-3 sm:flex-row md:w-fit">
+                            <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
                                 <ModeToggle />
-                                <Button asChild variant="outline" size="sm" className="w-full rounded-full sm:w-auto">
-                                    <Link href="/login">Login</Link>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    size="sm"
+                                    className="shadow-black/10 ring-foreground/10 w-full rounded-full shadow-sm ring-1 sm:w-auto"
+                                >
+                                    <Link href="/login">
+                                        <span>Login</span>
+                                    </Link>
                                 </Button>
-                                <Button asChild size="sm" className="w-full rounded-full sm:w-auto">
-                                    <Link href={HERO.primaryCta.href}>{HERO.primaryCta.label}</Link>
+                                <Button asChild size="sm" className="shadow-black/10 w-full rounded-full shadow-sm sm:w-auto">
+                                    <Link href={HERO.primaryCta.href}>
+                                        <span>{HERO.primaryCta.label}</span>
+                                    </Link>
                                 </Button>
                             </div>
                         </div>

@@ -1,31 +1,42 @@
+import { Inter } from "next/font/google"
 import {
     HomeNav,
     HomeHero,
-    HomeStats,
+    HomeLogoCloud,
+    HomeFeaturesFour,
+    HomeFeaturesFive,
+    HomeContent,
     HomeFeatures,
-    HomeTechStack,
     HomeRoles,
-    HomeComparison,
-    HomePricing,
     HomeDeployment,
+    HomeStats,
+    HomePricing,
+    HomeFaqs,
+    HomeTestimonials,
     HomeCta,
     HomeFooter,
 } from "@/components/modules/home"
 import { LandingJsonLd } from "./json-ld"
 
+const interSans = Inter({ subsets: ["latin"], variable: "--font-landing-sans" })
+
 export function Home() {
     return (
-        <div className="bg-background min-h-screen">
+        <div className={`theme-landing ${interSans.variable} bg-background text-foreground min-h-screen font-sans`}>
             <LandingJsonLd />
             <HomeNav />
             <HomeHero />
-            <HomeStats />
+            <HomeLogoCloud />
+            <HomeFeaturesFour />
+            <HomeFeaturesFive />
+            <HomeContent />
             <HomeFeatures />
-            <HomeTechStack />
             <HomeRoles />
-            <HomeComparison />
-            <HomePricing />
             <HomeDeployment />
+            <HomeStats />
+            <HomePricing />
+            <HomeFaqs />
+            <HomeTestimonials />
             <HomeCta />
             <HomeFooter />
         </div>

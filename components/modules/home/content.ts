@@ -21,6 +21,12 @@ export const SOCIAL_LINKS = {
     facebook: "https://facebook.com/mrvin100.de",
 } as const
 
+export const SOCIAL_ICON_LINKS = [
+    { id: "whatsapp", href: WHATSAPP_LINK, label: "Sukū on WhatsApp" },
+    { id: "linkedin", href: SOCIAL_LINKS.linkedin, label: "Sukū on LinkedIn" },
+    { id: "facebook", href: SOCIAL_LINKS.facebook, label: "Sukū on Facebook" },
+] as const
+
 export const SITE_NAME = "Sukū"
 export const SITE_TAGLINE = "Academic Records & Grade Management"
 
@@ -436,14 +442,6 @@ export const FOOTER_LINKS = [
         links: [
             { href: `mailto:${DEMO_EMAIL}`, label: "Contact", external: false },
             { href: "/login", label: "Sign in", external: false },
-        ],
-    },
-    {
-        name: "Connect",
-        links: [
-            { href: WHATSAPP_LINK, label: "WhatsApp", external: true },
-            { href: SOCIAL_LINKS.linkedin, label: "LinkedIn", external: true },
-            { href: SOCIAL_LINKS.facebook, label: "Facebook", external: true },
         ],
     },
     {

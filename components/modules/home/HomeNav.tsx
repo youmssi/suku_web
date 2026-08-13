@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Logo, ModeToggle } from "@/components/global"
+import { Logo } from "@/components/global"
 import { NAV_LINKS, HERO } from "./content"
 
 export function HomeNav() {
@@ -36,7 +36,7 @@ export function HomeNav() {
                 <div className="mx-auto max-w-7xl px-6">
                     <div className="relative flex flex-wrap items-center justify-between gap-6 py-5 lg:gap-0">
                         <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
-                            <Logo />
+                            <Logo wordmarkClassName="font-serif font-medium tracking-normal" />
 
                             <button
                                 onClick={() => setMenuOpen((open) => !open)}
@@ -99,26 +99,22 @@ export function HomeNav() {
                                     ))}
                                 </ul>
                             </div>
-                            <div className="flex w-full flex-col items-center gap-3 sm:w-fit sm:flex-row sm:gap-1 sm:space-y-0 md:w-fit">
-                                <ModeToggle variant="ghost" className="rounded-full" />
-                                <div className="bg-border mx-1 hidden h-5 w-px sm:block" />
-                                <div className="flex w-full flex-col items-center gap-3 sm:w-fit sm:flex-row sm:gap-3">
-                                    <Button
-                                        asChild
-                                        variant="outline"
-                                        size="sm"
-                                        className="shadow-black/10 ring-foreground/10 w-full rounded-full shadow-sm ring-1 sm:w-auto"
-                                    >
-                                        <Link href="/login">
-                                            <span>Login</span>
-                                        </Link>
-                                    </Button>
-                                    <Button asChild size="sm" className="shadow-black/10 w-full rounded-full shadow-sm sm:w-auto">
-                                        <Link href={HERO.primaryCta.href}>
-                                            <span>{HERO.primaryCta.label}</span>
-                                        </Link>
-                                    </Button>
-                                </div>
+                            <div className="flex w-full flex-col items-center gap-3 sm:w-fit sm:flex-row sm:gap-3">
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    size="sm"
+                                    className="shadow-black/10 ring-foreground/10 w-full rounded-full shadow-sm ring-1 sm:w-auto"
+                                >
+                                    <Link href="/login">
+                                        <span>Login</span>
+                                    </Link>
+                                </Button>
+                                <Button asChild size="sm" className="shadow-black/10 w-full rounded-full shadow-sm sm:w-auto">
+                                    <Link href={HERO.primaryCta.href}>
+                                        <span>{HERO.primaryCta.label}</span>
+                                    </Link>
+                                </Button>
                             </div>
                         </div>
                     </div>

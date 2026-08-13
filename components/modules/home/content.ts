@@ -11,7 +11,7 @@
  */
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://suku.mrvin100.de"
-export const DEMO_EMAIL = "demo@suku.mrvin100.de"
+export const DEMO_EMAIL = "contact@mrvin100.de"
 export const DEMO_MAILTO = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent("Book a Sukū demo")}`
 
 export const SITE_NAME = "Sukū"

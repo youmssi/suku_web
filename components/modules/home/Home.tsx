@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google"
+import { ThemeToggleFab } from "@/components/global"
 import {
     HomeNav,
     HomeHero,
@@ -39,6 +40,7 @@ export function Home() {
             <HomeTestimonials />
             <HomeCta />
             <HomeFooter />
+            <ThemeToggleFab />
         </div>
     )
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
+import { Inter } from "next/font/google"
 import Link from "next/link"
-import { Logo } from "@/components/global"
+import { ArrowLeft } from "lucide-react"
+import { Logo, ThemeToggleFab } from "@/components/global"
+import { DEMO_EMAIL } from "@/components/modules/home"
 
 export const metadata: Metadata = {
     title: "Privacy Policy",
@@ -8,22 +11,22 @@ export const metadata: Metadata = {
     alternates: { canonical: "/privacy" },
 }
 
+const interSans = Inter({ subsets: ["latin"], variable: "--font-landing-sans" })
+
 export default function PrivacyPage() {
     return (
-        <div className="bg-background flex min-h-screen flex-col">
-            <header className="border-border/60 border-b px-6 py-4">
-                <Logo />
+        <div className={`theme-landing ${interSans.variable} bg-background text-foreground flex min-h-screen flex-col font-sans`}>
+            <header className="bg-background/95 border-border/60 fixed top-0 z-20 w-full border-b backdrop-blur-sm">
+                <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+                    <Logo wordmarkClassName="font-serif font-medium tracking-normal" />
+                    <Link href="/" className="text-muted-foreground hover:text-foreground flex items-center gap-2 text-sm duration-150">
+                        <ArrowLeft className="size-4" />
+                        Back to Sukū
+                    </Link>
+                </div>
             </header>
 
-            <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-                <nav aria-label="Breadcrumb" className="text-muted-foreground mb-8 text-sm">
-                    <Link href="/" className="hover:text-foreground">
-                        Home
-                    </Link>
-                    <span className="mx-2">/</span>
-                    <span className="text-foreground">Privacy Policy</span>
-                </nav>
-
+            <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-16 pt-32">
                 <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">Privacy Policy</h1>
                 <p className="text-muted-foreground mt-4 text-sm">Last updated: {new Date().getFullYear()}</p>
 
@@ -53,14 +56,16 @@ export default function PrivacyPage() {
                         <h2 className="text-foreground text-lg font-medium">Contact</h2>
                         <p className="mt-2">
                             Questions about this policy or a specific institution&apos;s data can be sent to{" "}
-                            <a href="mailto:demo@suku.mrvin100.de" className="text-primary hover:underline">
-                                demo@suku.mrvin100.de
+                            <a href={`mailto:${DEMO_EMAIL}`} className="text-primary hover:underline">
+                                {DEMO_EMAIL}
                             </a>
                             .
                         </p>
                     </section>
                 </div>
             </main>
+
+            <ThemeToggleFab />
         </div>
     )
 }

@@ -8,7 +8,7 @@ export function HomeFooter() {
             <div className="mx-auto max-w-7xl space-y-16 px-6 pb-6 pt-32">
                 <div className="grid grid-cols-2 gap-x-3 gap-y-12 sm:grid-cols-4 lg:grid-cols-6">
                     <div className="col-span-full lg:col-span-3">
-                        <Logo />
+                        <Logo wordmarkClassName="font-serif font-medium tracking-normal" />
                         <p className="text-muted-foreground mt-4 max-w-sm text-balance text-sm">{SITE_TAGLINE}</p>
                     </div>
 

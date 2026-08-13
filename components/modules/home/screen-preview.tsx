@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { HERO } from "./content"
 
 type ScreenKind = "grades" | "gpa" | "transcript" | "structure"
 
@@ -47,10 +48,7 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
                         <span>Examen</span>
                     </div>
                     {Array.from({ length: 5 }).map((_, row) => (
-                        <div
-                            key={row}
-                            className="border-border/60 grid grid-cols-5 items-center gap-2 rounded-lg border p-2"
-                        >
+                        <div key={row} className="border-border/60 grid grid-cols-5 items-center gap-2 rounded-lg border p-2">
                             <div className="bg-muted col-span-2 h-3 rounded-full" style={{ width: `${70 - row * 6}%` }} />
                             <div className="bg-primary/15 text-primary rounded px-2 py-0.5 text-center text-[10px] font-semibold">
                                 {14 + row}
@@ -73,9 +71,7 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
                             <div className="text-muted-foreground text-[10px] uppercase tracking-wide">General GPA</div>
                             <div className="text-foreground text-3xl font-semibold tracking-tight">15.42</div>
                         </div>
-                        <div className="bg-primary text-primary-foreground rounded-full px-3 py-1 text-xs font-medium">
-                            Bien
-                        </div>
+                        <div className="bg-primary text-primary-foreground rounded-full px-3 py-1 text-xs font-medium">Bien</div>
                     </div>
                     <div className="space-y-2">
                         {[
@@ -90,10 +86,7 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
                                     <span>{row.value}%</span>
                                 </div>
                                 <div className="bg-muted h-1.5 w-full rounded-full">
-                                    <div
-                                        className="bg-primary h-1.5 rounded-full"
-                                        style={{ width: `${row.value}%` }}
-                                    />
+                                    <div className="bg-primary h-1.5 rounded-full" style={{ width: `${row.value}%` }} />
                                 </div>
                             </div>
                         ))}
@@ -108,8 +101,8 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
                             S
                         </div>
                         <div className="text-muted-foreground text-right text-[9px] leading-tight">
-                            <div>Université de Yaoundé I</div>
-                            <div>Relevé de Notes Officiel</div>
+                            <div>{HERO.previewName}</div>
+                            <div>{HERO.previewCaption}</div>
                         </div>
                     </div>
                     <div className="border-border/60 space-y-1.5 rounded-lg border p-3">
@@ -123,7 +116,7 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
                     </div>
                     <div className="flex items-center justify-between text-[10px]">
                         <span className="text-muted-foreground">Moyenne Générale</span>
-                        <span className="text-foreground font-semibold">14.85 — Bien</span>
+                        <span className="text-foreground font-semibold">14.85 · Bien</span>
                     </div>
                 </div>
             )
@@ -131,13 +124,7 @@ function ScreenBody({ kind }: { kind: ScreenKind }) {
             return (
                 <div className="grid grid-cols-2 gap-2">
                     {["Semestre 1", "Semestre 2", "Semestre 3", "Semestre 4"].map((sem, i) => (
-                        <div
-                            key={sem}
-                            className={cn(
-                                "border-border/60 space-y-2 rounded-lg border p-3",
-                                i === 0 && "border-primary/40 bg-primary/5",
-                            )}
-                        >
+                        <div key={sem} className={cn("border-border/60 space-y-2 rounded-lg border p-3", i === 0 && "border-primary/40 bg-primary/5")}>
                             <div className="text-foreground text-[11px] font-medium">{sem}</div>
                             <div className="bg-muted h-1.5 w-3/4 rounded-full" />
                             <div className="bg-muted h-1.5 w-1/2 rounded-full" />

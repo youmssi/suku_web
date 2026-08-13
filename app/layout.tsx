@@ -19,11 +19,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://suku.mrvin100.de";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sukū — Academic Records & Grade Management for African Universities",
+    default: "Sukū: Academic Records & Grade Management for African Universities",
     template: "%s · Sukū",
   },
   description:
-    "Sukū turns end-of-session grading into signed, tamper-resistant transcripts. Teacher grade entry, admin validation, and on-demand student PDF downloads — with a built-in French honors system and batch Excel/ZIP export.",
+    "Sukū turns end-of-session grading into signed, tamper-resistant transcripts, with teacher grade entry, admin validation, and on-demand student PDF downloads.",
   applicationName: "Sukū",
   keywords: [
     "academic records management",
@@ -48,14 +48,14 @@ export const metadata: Metadata = {
     siteName: "Sukū",
     url: SITE_URL,
     locale: "en_US",
-    title: "Sukū — Academic Records & Grade Management for African Universities",
+    title: "Sukū: Academic Records & Grade Management for African Universities",
     description:
       "Transcripts in seconds. Grades validated, signed, locked. From teacher grade entry to admin validation to on-demand student PDF downloads.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sukū — Academic Records & Grade Management",
-    description: "Transcripts in seconds. Grades validated, signed, locked — for African universities.",
+    title: "Sukū: Academic Records & Grade Management",
+    description: "Transcripts in seconds. Grades validated, signed, locked, for African universities.",
   },
   robots: {
     index: true,

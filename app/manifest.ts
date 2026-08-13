@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Sukū — Academic Records & Grade Management",
+        name: "Sukū: Academic Records & Grade Management",
         short_name: "Sukū",
         description:
-            "Transcripts in seconds. Grades validated, signed, locked — academic records and grade management for African universities.",
+            "Transcripts in seconds. Grades validated, signed, locked, academic records and grade management for African universities.",
         start_url: "/",
         display: "standalone",
         orientation: "portrait",
